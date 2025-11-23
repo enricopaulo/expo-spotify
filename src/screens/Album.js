@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import { colors, device, gStyle, images } from '../constants';
+import { colors, device, gStyle, images, func } from '../constants';
 
 // components
 import LinearGradient from '../components/LinearGradient';
@@ -29,12 +29,10 @@ function Album({ navigation, route }) {
   const { title } = route.params;
 
   // get main app state
-  const { currentSongData, showMusicBar, updateState } =
-    React.useContext(Context);
+  const { showMusicBar, updateState } = React.useContext(Context);
 
   // local state
   const [downloaded, setDownloaded] = React.useState(false);
-  const [song, setSong] = React.useState(currentSongData.title);
   const scrollY = React.useRef(new Animated.Value(0)).current;
 
   // ui state
@@ -70,11 +68,12 @@ function Album({ navigation, route }) {
   };
 
   const onChangeSong = (songData) => {
-    // update local state
-    setSong(songData.title);
-
-    // update main state
-    updateState('currentSongData', songData);
+    // update main state with unique ID
+    const songWithId = {
+      ...songData,
+      id: func.generateSongId()
+    };
+    updateState('currentSongData', songWithId);
   };
 
   // album data not set?
@@ -195,7 +194,6 @@ function Album({ navigation, route }) {
           {album.tracks &&
             album.tracks.map((track) => (
               <LineItemSong
-                active={song === track.title}
                 downloaded={downloaded}
                 key={track.title}
                 onPress={onChangeSong}

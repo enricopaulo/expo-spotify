@@ -3,9 +3,10 @@ import PropTypes from 'prop-types';
 import { TouchableOpacity } from 'react-native';
 import { gStyle } from '../constants';
 
-function TouchIcon({ icon, iconSize, onPress, style }) {
+function TouchIcon({ icon, iconSize, onPress, style, enabled }) {
   return (
     <TouchableOpacity
+      disabled={!enabled}
       activeOpacity={gStyle.activeOpacity}
       onPress={onPress}
       hitSlop={{ bottom: 5, left: 5, right: 5, top: 5 }}
@@ -18,7 +19,8 @@ function TouchIcon({ icon, iconSize, onPress, style }) {
 
 TouchIcon.defaultProps = {
   iconSize: 24,
-  style: {}
+  style: {},
+  enabled: true
 };
 
 TouchIcon.propTypes = {
@@ -32,7 +34,8 @@ TouchIcon.propTypes = {
     PropTypes.array,
     PropTypes.number,
     PropTypes.object
-  ])
+  ]),
+  enabled: PropTypes.bool
 };
 
 export default TouchIcon;

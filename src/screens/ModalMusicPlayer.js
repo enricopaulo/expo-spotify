@@ -27,7 +27,7 @@ function ModalMusicPlayer(props) {
   const favoriteIcon = favorited ? 'heart' : 'heart-o';
   const iconPlay = paused ? 'play-circle' : 'pause-circle';
   const timePast = func.formatTime(0);
-  const timeLeft = func.formatTime(currentSongData.length);
+  const timeLeft = func.formatTime(currentSongData?.length || 0);
 
   return (
     <View style={gStyle.container}>
@@ -35,18 +35,21 @@ function ModalMusicPlayer(props) {
         left={<Feather color={colors.greyLight} name="chevron-down" />}
         leftPress={() => navigation.goBack(null)}
         right={<Feather color={colors.greyLight} name="more-horizontal" />}
-        text={currentSongData.album}
+        text={currentSongData?.album || ''}
       />
 
       <View style={gStyle.p3}>
-        <Image source={images[currentSongData.image]} style={styles.image} />
+        <Image
+          source={images[currentSongData?.image || '']}
+          style={styles.image}
+        />
 
         <View style={[gStyle.flexRowSpace, styles.containerDetails]}>
           <View style={styles.containerSong}>
             <Text ellipsizeMode="tail" numberOfLines={1} style={styles.song}>
-              {currentSongData.title}
+              {currentSongData?.title || ''}
             </Text>
-            <Text style={styles.artist}>{currentSongData.artist}</Text>
+            <Text style={styles.artist}>{currentSongData?.artist || ''}</Text>
           </View>
           <View style={styles.containerFavorite}>
             <TouchIcon
@@ -59,7 +62,7 @@ function ModalMusicPlayer(props) {
         <View style={styles.containerVolume}>
           <Slider
             minimumValue={0}
-            maximumValue={currentSongData.length}
+            maximumValue={currentSongData?.length || 0}
             minimumTrackTintColor={colors.white}
             maximumTrackTintColor={colors.grey3}
           />

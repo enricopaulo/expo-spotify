@@ -1,0 +1,15 @@
+[
+    {
+      "id": 1,
+      "icon": "queue-music",
+      "title": "Play next",
+      "lib": "MaterialIcons"
+    },
+    {
+      "id": 2,
+      "icon": "playlist-add",
+      "title": "Add to queue",
+      "lib": "MaterialIcons"
+    }
+  ]
+  

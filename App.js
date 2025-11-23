@@ -1,7 +1,13 @@
 import * as React from 'react';
-import { StatusBar } from 'react-native';
+import { StatusBar, Platform } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { func } from './src/constants';
+
+// Polyfill for _frameTimestamp (required for react-native-reanimated on web)
+if (Platform.OS === 'web') {
+  global._frameTimestamp = null;
+}
 
 // root stack navigation
 import RootStack from './src/navigation/RootStack';
@@ -47,11 +53,13 @@ function App() {
   }
 
   return (
-    <AppState>
-      <StatusBar barStyle="light-content" />
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AppState>
+        <StatusBar barStyle="light-content" />
 
-      <RootStack />
-    </AppState>
+        <RootStack />
+      </AppState>
+    </GestureHandlerRootView>
   );
 }
 

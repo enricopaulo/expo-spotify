@@ -1,11 +1,22 @@
 import * as React from 'react';
 import PropTypes from 'prop-types';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 import { Feather, Ionicons } from '@expo/vector-icons';
-import { colors, gStyle } from '../constants';
+import { colors, gStyle, images, func } from '../constants';
+import TouchIcon from './TouchIcon';
 
-function LineItemSong({ active, downloaded, onPress, songData }) {
-  const activeColor = active ? colors.brandPrimary : colors.white;
+// context
+import Context from '../context';
+
+function LineItemSong({ downloaded, onPress, songData, showImage }) {
+  const { showMusicMenu, updateState, currentSongData } =
+    React.useContext(Context);
+  const activeColor = func.compareSongs(currentSongData, songData)
+    ? colors.brandPrimary
+    : colors.white;
+  const navigation = useNavigation();
+  const threeDotsColor = !currentSongData ? colors.grey : colors.white;
 
   return (
     <View style={styles.container}>
@@ -14,29 +25,53 @@ function LineItemSong({ active, downloaded, onPress, songData }) {
         onPress={() => onPress(songData)}
         style={gStyle.flex5}
       >
-        <Text style={[styles.title, { color: activeColor }]}>
-          {songData.title}
-        </Text>
         <View style={gStyle.flexRow}>
-          {downloaded && (
-            <View style={styles.circleDownloaded}>
-              <Ionicons color={colors.blackBg} name="arrow-down" size={14} />
-            </View>
+          {showImage && (
+            <Image source={images[songData.image]} style={styles.image} />
           )}
-          <Text style={styles.artist}>{songData.artist}</Text>
+          <View>
+            <Text style={[styles.title, { color: activeColor }]}>
+              {songData.title}
+            </Text>
+            <View style={gStyle.flexRow}>
+              {downloaded && (
+                <View style={styles.circleDownloaded}>
+                  <Ionicons
+                    color={colors.blackBg}
+                    name="arrow-down"
+                    size={14}
+                  />
+                </View>
+              )}
+              <Text style={styles.artist}>{songData.artist}</Text>
+            </View>
+          </View>
         </View>
       </TouchableOpacity>
 
+      {/* Only enable options (play next, add to queue, clear queue) if there's a song playing */}
       <View style={styles.containerRight}>
-        <Feather color={colors.greyLight} name="more-horizontal" size={20} />
+        <TouchIcon
+          enabled={!!currentSongData}
+          icon={
+            <Feather color={threeDotsColor} name="more-horizontal" size={20} />
+          }
+          onPress={() => {
+            // update main state
+            updateState('showMusicMenu', !showMusicMenu);
+            navigation.navigate('MusicMenuOptions', {
+              songData
+            });
+          }}
+        />
       </View>
     </View>
   );
 }
 
 LineItemSong.defaultProps = {
-  active: false,
-  downloaded: false
+  downloaded: false,
+  showImage: false
 };
 
 LineItemSong.propTypes = {
@@ -51,8 +86,8 @@ LineItemSong.propTypes = {
   }).isRequired,
 
   // optional
-  active: PropTypes.bool,
-  downloaded: PropTypes.bool
+  downloaded: PropTypes.bool,
+  showImage: PropTypes.bool
 };
 
 const styles = StyleSheet.create({
@@ -84,6 +119,11 @@ const styles = StyleSheet.create({
   containerRight: {
     alignItems: 'flex-end',
     flex: 1
+  },
+  image: {
+    height: 40,
+    marginRight: 8,
+    width: 40
   }
 });
 

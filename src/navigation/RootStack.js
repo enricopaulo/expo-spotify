@@ -8,6 +8,8 @@ import TabNavigation from './TabNavigation';
 // screens
 import ModalMusicPlayer from '../screens/ModalMusicPlayer';
 import ModalMoreOptions from '../screens/ModalMoreOptions';
+import MusicMenuOptions from '../screens/MusicMenuOptions';
+import MusicQueue from '../screens/MusicQueue';
 
 const Stack = createNativeStackNavigator();
 
@@ -41,6 +43,20 @@ function RootStack() {
             animation: 'slide_from_bottom',
             headerShown: false,
             presentation: 'transparentModal'
+          }}
+        />
+        <Stack.Screen
+          name="MusicMenuOptions"
+          component={MusicMenuOptions}
+          options={{
+            headerShown: false
+          }}
+        />
+        <Stack.Screen
+          name="MusicQueue"
+          component={MusicQueue}
+          options={{
+            headerShown: false
           }}
         />
       </Stack.Navigator>
